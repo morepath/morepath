@@ -4,8 +4,11 @@ CHANGES
 1.0.1 (unreleased)
 ==================
 
-- Nothing changed yet.
+* Update pre-commit hook and developing documentation.
 
+* Adjust the project and CI setup.
+
+* Fix docstrings and typing.
 
 1.0.0 (2026-10-10)
 ==================
