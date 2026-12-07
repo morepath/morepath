@@ -1,32 +1,32 @@
 # Byte-compiled / optimized
-__pycache__/
+__pycache__
 *.py[co]
 
 # Distribution / packaging
-*.egg-info/
-/build/
-/dist/
+*.egg-info
+/build
+/dist
 pip-wheel-metadata
 
 # Virtualenv
-/env/
-.venv/
-/venv/
-/src/
+.venv
+/env
+/venv
+/src
 
 # Unit test / coverage reports
 .coverage
 htmlcov
 .tox
 
-# Sphinx documentation
-/doc/build/
-/doc/_build/
-
-# Editor
-/.vscode/
-/.idea/
-
 # Caches
 .cache
 .*_cache
+
+# Sphinx documentation
+/doc/_build
+/doc/build
+
+# Editor
+/.vscode
+/.idea

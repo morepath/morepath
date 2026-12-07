@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools >= 69"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -27,13 +27,14 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Development Status :: 5 - Production/Stable",
+    "Typing :: Typed",
 ]
 requires-python = ">= 3.11"
 dependencies = [
     "WebOb >= 1.8.7",
     "reg >= 1.0.0",
     "dectate >= 1.0.0",
-    "importscan >= 1.0.0"
+    "importscan >= 1.0.0",
 ]
 
 [project.urls]
@@ -43,24 +44,21 @@ Issues = "https://github.com/morepath/morepath/issues"
 Changelog = "https://github.com/morepath/morepath/blob/master/CHANGES.txt"
 
 [project.optional-dependencies]
-test = ["pytest >= 8", "pytest-env", "WebTest >= 2.0.14"]
+test = ["pytest >= 9", "pytest-env", "WebTest >= 3.0.1"]
 coverage = ["pytest-cov"]
 lint = ["ruff"]
-docs = ["sphinx < 9.1", "pyyaml", "WebTest >= 2.0.14"]
-mypy = ["mypy", "pytest", "types-WebOb", "types-WebTest"]
-pyright = ["pyright", "pytest", "types-WebOb", "types-WebTest", "WebTest >= 2.0.14"]
+docs = ["sphinx < 9.1", "pyyaml", "WebTest >= 3.0.1"]
+mypy = ["mypy", "pytest", "types-WebOb", "types-WebTest >= 3"]
+pyright = ["pyright", "pytest", "setuptools >= 69", "types-WebOb", "types-WebTest >= 3", "WebTest >= 3.0.1"]
 
 [tool.setuptools.packages]
 find = {}
 
-[tool.setuptools.package-data]
-morepath = ["py.typed"]
-
 [tool.setuptools.dynamic]
 readme = {file = ["README.rst", "CHANGES.txt"]}
 
-[tool.pytest.ini_options]
-minversion = "8.0"
+[tool.pytest]
+minversion = "9.0"
 testpaths = ["morepath"]
 addopts = ["-vv"]
 env = ["RUN_ENV=test"]
@@ -154,6 +152,7 @@ extras = ["test", "coverage"]
 commands = [
     ["pytest", "--cov", "--cov-fail-under=100", "{posargs:morepath}"],
 ]
+
 [tool.tox.env.lint]
 base_python = ["python3.14"]
 extras = ["lint"]
