@@ -148,6 +148,10 @@ class App(dectate.App):
 
         :param environ: WSGI environment
         :return: :class:`morepath.Request` instance
+
+        The returned request is typed with the concrete application subclass.
+        Type callback parameters as ``Request[MyApp]`` to access attributes
+        added by that subclass through ``request.app``.
         """
         return self.request_class(environ, self)
 
