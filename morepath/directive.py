@@ -521,7 +521,7 @@ class PermissionRuleAction(dectate.Action):
     def __init__(
         self,
         model: type[Any],
-        permission: Any,
+        permission: type[Any],
         identity: type[Identity | NoIdentity] | None = Identity,
     ) -> None:
         """Declare whether a model has a permission.
