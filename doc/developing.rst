@@ -53,6 +53,9 @@ For upgrading the sources and requirements just run the command again.
 Code quality checks
 -------------------
 
+Ruff
+~~~~
+
 Morepath uses Ruff_ for linting, import sorting, and code formatting. Run
 the checks from the project directory with::
 
@@ -67,24 +70,37 @@ To apply lint fixes and format the code, run::
 Ruff uses the project settings in ``pyproject.toml``. The ``lint`` tox
 environment runs both checks.
 
+.. _Ruff: https://docs.astral.sh/ruff/
+
+Pre-commit hook
+~~~~~~~~~~~~~~~
+
 To run the checks automatically on staged Python files before each
 commit, enable the repository's optional Git hook once in your clone::
 
-  (.venv) $ git config core.hooksPath .githooks
+  $ git config core.hooksPath .githooks
 
 The hook checks the staged contents without modifying files.
 First it checks for formatting issues and then for remaining linting issues.
-It looks for Ruff in ``.venv`` and after on ``PATH``.
-On failure, it lists affected files and exact Ruff fix commands.
-Review and stage the changes before committing again.
+It looks for Ruff in ``.venv`` and then on ``PATH``.
+
+Because it checks staged files rather than the working directory,
+``ruff check --fix`` may not report or fix the staged errors if the working
+copy has changed.
+
+Stage the corrected files with ``git add`` before retrying.
+
+Set ``RUFF_PRE_COMMIT_VERBOSE=1`` when committing to print the full Ruff path
+and lint diagnostics for the staged files::
+
+  $ RUFF_PRE_COMMIT_VERBOSE=1 git commit
+
 If needed install Ruff with::
 
   (.venv) $ pip install -e .[lint]
 
 Hooks are local conveniences and can be bypassed. CI continues to run the full
 project lint and formatting checks.
-
-.. _Ruff: https://docs.astral.sh/ruff/
 
 Running the tests
 -----------------
@@ -124,7 +140,7 @@ Running the documentation tests
 The documentation contains code. To check these code snippets, you
 can run this code using this command::
 
-  (.venv) $ sphinx-build -b doctest doc doc/build/doctest
+  (.venv) $ sphinx-build -b doctest doc doc/_build/doctest
 
 Or alternatively if you have ``Make`` installed::
 
@@ -174,12 +190,12 @@ repository and it runs the same tox tests after each checkin.
 
 First you should install all Python versions which you want to
 test. The versions which are not installed will be skipped. You should
-at least install Python 3.14 which is required by flake8, coverage,
+at least install Python 3.14 which is required by coverage, lint,
 doctests, mypy and pyright.
 
 One tool you can use to install multiple versions of Python is pyenv_.
 
-To find out which test environments are defined for Morepath in tox.ini run::
+To find out which test environments are defined for Morepath in pyproject.toml run::
 
   (.venv) $ tox -l
 
