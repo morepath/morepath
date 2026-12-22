@@ -10,6 +10,12 @@ CHANGES
 
 * Fix docstrings and typing.
 
+* Type checkers now check the annotations of functions decorated with
+  Morepath directives against the arguments Morepath passes to them,
+  such as the ``self`` and ``request`` parameters of views. This may
+  report mistakes in existing annotations.
+
+
 1.0.0 (2026-10-10)
 ==================
 

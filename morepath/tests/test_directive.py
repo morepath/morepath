@@ -385,7 +385,7 @@ def test_link_with_invalid_prefix() -> None:
     def link(self: Root, request: morepath.Request) -> str:
         return request.link(self)
 
-    @App.link_prefix()
+    @App.link_prefix()  # type: ignore[arg-type]
     def link_prefix(request: morepath.Request) -> None:
         return None
 
@@ -881,7 +881,7 @@ def test_function() -> None:
         pass
 
     @App.method(App.func, a=A)
-    def a_func(app: App, request: morepath.Request) -> str:
+    def a_func(app: App, a: A) -> str:
         return "A"
 
     app = App()
@@ -899,7 +899,7 @@ def test_method() -> None:
         pass
 
     @App.method(App.func, a=A)
-    def a_func(app: App, request: morepath.Request) -> str:
+    def a_func(app: App, a: A) -> str:
         assert isinstance(app, App)
         return "A"
 
@@ -918,11 +918,11 @@ def test_function_conflict() -> None:
         pass
 
     @App.method(App.func, a=A)
-    def a_func(App: App, a: A, request: morepath.Request) -> None:
+    def a_func(App: App, a: A) -> None:
         pass
 
     @App.method(App.func, a=A)
-    def a1_func(App: App, a: A, request: morepath.Request) -> None:
+    def a1_func(App: App, a: A) -> None:
         pass
 
     with pytest.raises(ConflictError):
@@ -1263,7 +1263,7 @@ def test_instantiation_before_config() -> None:
         pass
 
     @App.view(model=Hello)
-    def hello_view(self: App, request: morepath.Request) -> str:
+    def hello_view(self: Hello, request: morepath.Request) -> str:
         return "hello"
 
     c = Client(app)

@@ -26,7 +26,7 @@ def default(self: Model, request: morepath.Request) -> str:
 
 @App.permission_rule(model=Model, permission=Permission)
 def model_permission(
-    identity: morepath.Identity, model: Model, permission: Permission
+    identity: morepath.Identity, model: Model, permission: type[Permission]
 ) -> bool:
     return model.id == "foo"
 

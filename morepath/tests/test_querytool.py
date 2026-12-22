@@ -12,6 +12,8 @@ from .fixtures import identity_policy
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
+    from morepath.types import Render
+
 
 def objects(actions: Iterable[tuple[dectate.Action, Any]]) -> list[Any]:
     result: list[Any] = []
@@ -322,15 +324,15 @@ def test_permission_rule() -> None:
         pass
 
     @App.permission_rule(model=Base, permission=BasePermission)
-    def rule_base(obj: Base, permission: object, identity: object) -> bool:
+    def rule_base(identity: object, obj: Base, permission: object) -> bool:
         return True
 
     @App.permission_rule(model=Foo, permission=Permission)
-    def rule_foo(obj: Foo, permission: object, identity: object) -> bool:
+    def rule_foo(identity: object, obj: Foo, permission: object) -> bool:
         return True
 
     @App.permission_rule(model=Foos, permission=SubPermission, identity=SubIdentity)
-    def rule_foos(obj: Foos, permission: object, identity: object) -> bool:
+    def rule_foos(identity: object, obj: Foos, permission: object) -> bool:
         return True
 
     dectate.commit(App)
@@ -459,12 +461,12 @@ def test_template_render() -> None:
         pass
 
     @App.template_render(".zpt")
-    def render(loader: object, name: str, original_render: object) -> None:
-        pass
+    def render(loader: object, name: str, original_render: Render) -> Render:
+        return original_render
 
     @App.template_render(".blah")
-    def render2(loader: object, name: str, original_render: object) -> None:
-        pass
+    def render2(loader: object, name: str, original_render: Render) -> Render:
+        return original_render
 
     dectate.commit(App)
 
@@ -644,7 +646,7 @@ def test_defer_links() -> None:
     def get_foo() -> None:
         pass
 
-    @App.defer_links(model=Bar)
+    @App.defer_links(model=Bar)  # pyright: ignore[reportArgumentType]
     def defer_bar(app: App, obj: Bar) -> morepath.App | None:
         return app.child("mounted")
 
@@ -787,8 +789,8 @@ def test_link_prefix() -> None:
         pass
 
     @App.link_prefix()
-    def prefix(s: App) -> None:
-        pass
+    def prefix(request: morepath.Request) -> str:
+        return ""
 
     dectate.commit(App)
 

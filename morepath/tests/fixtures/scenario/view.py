@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 
 
 @app.Root.json(model=model.RootRoot)
-def root_root_default(self: app.Root, request: Request) -> list[str]:
+def root_root_default(self: model.RootRoot, request: Request) -> list[str]:
     return [
         request.link(model.GenericModel("a", "foo")),
         request.link(model.DocumentModel("b")),
