@@ -106,7 +106,7 @@ def test_defer_view_predicates() -> None:
         pass
 
     @Sub.json(model=SubModel, name="edit")
-    def submodel_edit(self: Sub, request: SubModel) -> dict[str, Any]:
+    def submodel_edit(self: SubModel, request: morepath.Request) -> dict[str, Any]:
         return {"hello": "world"}
 
     @Root.mount(app=Sub, path="sub")
@@ -145,7 +145,7 @@ def test_defer_view_missing_view() -> None:
         pass
 
     @Sub.json(model=SubModel, name="edit")
-    def submodel_edit(self: Sub, request: morepath.Request) -> dict[str, Any]:
+    def submodel_edit(self: SubModel, request: morepath.Request) -> dict[str, Any]:
         return {"hello": "world"}
 
     @Root.mount(app=Sub, path="sub")
@@ -866,7 +866,7 @@ def test_defer_class_links_without_variables() -> None:
 
     @Root.defer_class_links(model=SubModel, variables=lambda obj: {})
     def defer_class_links_sub_model(
-        app: Root, model: SubModel, variables: dict[str, Any]
+        app: Root, model: type[SubModel], variables: dict[str, Any]
     ) -> morepath.App | None:
         return app.child(Sub())
 
@@ -888,7 +888,7 @@ def test_defer_class_links_with_variables() -> None:
         pass
 
     @Root.view(model=RootModel)
-    def root_model_default(self: Root, request: morepath.Request) -> str:
+    def root_model_default(self: RootModel, request: morepath.Request) -> str:
         return request.class_link(SubModel, variables=dict(name="foo"))
 
     @Sub.path(path="{name}")
@@ -902,7 +902,7 @@ def test_defer_class_links_with_variables() -> None:
 
     @Root.defer_class_links(model=SubModel, variables=lambda obj: {"name": obj.name})
     def defer_class_links_sub_model(
-        app: Root, model: SubModel, variables: dict[str, Any]
+        app: Root, model: type[SubModel], variables: dict[str, Any]
     ) -> morepath.App | None:
         return app.child(Sub())
 
@@ -938,13 +938,13 @@ def test_deferred_class_link_loop() -> None:
     # setup a loop: defer to parent and back to child!
     @Alpha.defer_class_links(model=SubModel, variables=lambda obj: {})
     def defer_class_links_parent(
-        app: Alpha, obj: SubModel, variables: dict[str, Any]
+        app: Alpha, obj: type[SubModel], variables: dict[str, Any]
     ) -> morepath.App | None:
         return app.parent
 
     @Root.defer_class_links(model=SubModel, variables=lambda obj: {})
     def defer_class_links_alpha(
-        app: Root, obj: SubModel, variables: dict[str, Any]
+        app: Root, obj: type[SubModel], variables: dict[str, Any]
     ) -> morepath.App | None:
         return app.child(Alpha())
 
@@ -982,7 +982,7 @@ def test_link_uses_defer_class_links() -> None:
 
     @Root.defer_class_links(model=SubModel, variables=lambda obj: {"name": obj.name})
     def defer_class_links_sub_model(
-        app: Root, model: SubModel, variables: dict[str, Any]
+        app: Root, model: type[SubModel], variables: dict[str, Any]
     ) -> morepath.App | None:
         return app.child(Sub())
 
@@ -1022,7 +1022,7 @@ def test_defer_links_and_defer_links_conflict() -> None:
 
     @Root.defer_class_links(model=SubModel, variables=lambda obj: {"name": obj.name})
     def defer_class_links_sub_model(
-        app: Root, model: SubModel, variables: dict[str, Any]
+        app: Root, model: type[SubModel], variables: dict[str, Any]
     ) -> morepath.App | None:
         return app.child(Sub())
 

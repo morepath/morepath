@@ -941,7 +941,7 @@ def test_path_class_and_model_argument() -> None:
     class Foo:
         pass
 
-    @App.path(path="", model=Foo)
+    @App.path(path="", model=Foo)  # type: ignore[arg-type]
     class Root:
         pass
 
@@ -953,7 +953,7 @@ def test_path_no_class_and_no_model_argument() -> None:
     class App(morepath.App):
         pass
 
-    @App.path(path="")
+    @App.path(path="")  # type: ignore[type-var]
     def get_foo() -> None:
         return None
 
@@ -2078,7 +2078,7 @@ def test_path_without_model() -> None:
     class App(morepath.App):
         pass
 
-    @App.path("/")
+    @App.path("/")  # type: ignore[type-var]
     def get_path() -> None:
         pass
 
@@ -2161,7 +2161,7 @@ def test_collection_and_item() -> None:
         return collection.items.get(id)
 
     @App.view(model=Collection)
-    def default_collection(self: str, request: morepath.Request) -> str:
+    def default_collection(self: Collection, request: morepath.Request) -> str:
         return "Collection"
 
     @App.view(model=Item)

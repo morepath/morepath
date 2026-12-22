@@ -526,10 +526,10 @@ class PermissionRuleAction(dectate.Action):
     ) -> None:
         """Declare whether a model has a permission.
 
-        The decorated function receives ``app``, ``model``,
-        ``permission`` (instance of any permission object) and
-        ``identity`` (:class:`morepath.Identity`) parameters. The
-        ``app`` argument is optional. The decorated function should
+        The decorated function receives ``app``, ``identity``
+        (:class:`morepath.Identity`), ``model`` (the model instance)
+        and ``permission`` (the permission class) arguments, in that
+        order. The ``app`` argument is optional. The function should
         return ``True`` only if the given identity exists and has that
         permission on the model.
 

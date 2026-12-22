@@ -42,7 +42,7 @@ def test_load_requires_three_arguments() -> None:
     def load(request: morepath.Request) -> Any:
         return request.json
 
-    @App.view(model=Root, request_method="POST", load=load)
+    @App.view(model=Root, request_method="POST", load=load)  # type: ignore[arg-type]
     def root_post(self: Root, request: morepath.Request) -> None:
         pass
 

@@ -40,6 +40,28 @@ if TYPE_CHECKING:
     from reg.predicate import Predicate
     from reg.types import GetKeyLookup, KeyLookup
 
+    from ._directive_types import (  # pyright: ignore[reportMissingModuleSource]
+        ConverterDirective,
+        DeferClassLinksDirective,
+        DeferLinksDirective,
+        DumpJsonDirective,
+        IdentityPolicyDirective,
+        LinkPrefixDirective,
+        MethodDirective,
+        MountDirective,
+        PathDirective,
+        PermissionRuleDirective,
+        PredicateDirective,
+        PredicateFallbackDirective,
+        SettingDirective,
+        SettingSectionDirective,
+        TemplateDirectoryDirective,
+        TemplateLoaderDirective,
+        TemplateRenderDirective,
+        TweenFactoryDirective,
+        VerifyIdentityDirective,
+        ViewDirective,
+    )
     from .authentication import Identity, NoIdentity
     from .settings import SettingRegistry
     from .tween import TweenRegistry
@@ -116,29 +138,49 @@ class App(dectate.App):
     """Prefix used by dectate to log configuration actions.
     """
 
-    setting = directive(action.SettingAction)
-    setting_section = directive(action.SettingSectionAction)
-    predicate_fallback = directive(action.PredicateFallbackAction)
-    predicate = directive(action.PredicateAction)
-    method = directive(action.MethodAction)
-    converter = directive(action.ConverterAction)
+    setting = cast("SettingDirective[Any]", directive(action.SettingAction))
+    setting_section = cast(
+        "SettingSectionDirective[Any]", directive(action.SettingSectionAction)
+    )
+    predicate_fallback = cast(
+        "PredicateFallbackDirective[Any]", directive(action.PredicateFallbackAction)
+    )
+    predicate = cast("PredicateDirective[Any]", directive(action.PredicateAction))
+    method = cast("MethodDirective[Any]", directive(action.MethodAction))
+    converter = cast("ConverterDirective[Any]", directive(action.ConverterAction))
     _path = directive(action.PathAction)
-    path = directive(action.PathCompositeAction)
-    permission_rule = directive(action.PermissionRuleAction)
-    template_directory = directive(action.TemplateDirectoryAction)
-    template_loader = directive(action.TemplateLoaderAction)
-    template_render = directive(action.TemplateRenderAction)
-    view = directive(action.ViewAction)
-    json = directive(action.JsonAction)
-    html = directive(action.HtmlAction)
-    mount = directive(action.MountAction)
-    defer_links = directive(action.DeferLinksAction)
-    defer_class_links = directive(action.DeferClassLinksAction)
-    tween_factory = directive(action.TweenFactoryAction)
-    identity_policy = directive(action.IdentityPolicyAction)
-    verify_identity = directive(action.VerifyIdentityAction)
-    dump_json = directive(action.DumpJsonAction)
-    link_prefix = directive(action.LinkPrefixAction)
+    path = cast("PathDirective[Any]", directive(action.PathCompositeAction))
+    permission_rule = cast(
+        "PermissionRuleDirective[Any]", directive(action.PermissionRuleAction)
+    )
+    template_directory = cast(
+        "TemplateDirectoryDirective[Any]", directive(action.TemplateDirectoryAction)
+    )
+    template_loader = cast(
+        "TemplateLoaderDirective[Any]", directive(action.TemplateLoaderAction)
+    )
+    template_render = cast(
+        "TemplateRenderDirective[Any]", directive(action.TemplateRenderAction)
+    )
+    view = cast("ViewDirective[Any]", directive(action.ViewAction))
+    json = cast("ViewDirective[Any]", directive(action.JsonAction))
+    html = cast("ViewDirective[Any]", directive(action.HtmlAction))
+    mount = cast("MountDirective[Any]", directive(action.MountAction))
+    defer_links = cast("DeferLinksDirective[Any]", directive(action.DeferLinksAction))
+    defer_class_links = cast(
+        "DeferClassLinksDirective[Any]", directive(action.DeferClassLinksAction)
+    )
+    tween_factory = cast(
+        "TweenFactoryDirective[Any]", directive(action.TweenFactoryAction)
+    )
+    identity_policy = cast(
+        "IdentityPolicyDirective[Any]", directive(action.IdentityPolicyAction)
+    )
+    verify_identity = cast(
+        "VerifyIdentityDirective[Any]", directive(action.VerifyIdentityAction)
+    )
+    dump_json = cast("DumpJsonDirective[Any]", directive(action.DumpJsonAction))
+    link_prefix = cast("LinkPrefixDirective[Any]", directive(action.LinkPrefixAction))
 
     def __init__(self) -> None:
         pass
