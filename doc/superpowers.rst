@@ -61,6 +61,40 @@ library to accomplish this.
 
 For much more, see :doc:`views`.
 
+.. _cached-properties:
+
+Cached properties with ``reify``
+--------------------------------
+
+Morepath provides :class:`morepath.reify` for values that should be computed
+once per object and then reused. It turns a method into a property: the
+first access calls the method and stores its result on the instance, and
+later accesses return the stored value.
+
+.. testcode:: reify-cache
+
+   from morepath import reify
+
+   class Example:
+       def __init__(self):
+           self.calls = 0
+
+       @reify
+       def value(self):
+           self.calls += 1
+           return "computed"
+
+   example = Example()
+   print(example.value, example.value, example.calls)
+
+.. testoutput:: reify-cache
+
+   computed computed 1
+
+Use ``reify`` when the result is specific to an instance and safe to cache
+for that instance's lifetime. See :mod:`morepath.reify` for implementation
+details.
+
 .. _Reg: https://reg.readthedocs.io
 
 .. _model-driven-permissions:
