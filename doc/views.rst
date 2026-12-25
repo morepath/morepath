@@ -370,11 +370,12 @@ Let's say we have a view that we only want to kick in when a certain
 request header is set to something::
 
   import reg
+  import morepath
 
-  @App.predicate(generic.view, name='something', default=None,
+  @App.predicate(morepath.App.get_view, name='something', default=None,
                  index=reg.KeyIndex,
                  after=morepath.LAST_VIEW_PREDICATE)
-  def something_predicate(request):
+  def something_predicate(self, obj, request):
       return request.headers.get('Something')
 
 We can use any information in the request and model to construct the
@@ -393,9 +394,9 @@ particular value for that predicate.
 
 Let's look into the predicate directive in a bit more detail.
 
-You can use either ``self`` or ``request`` as the argument for the
-predicate function. Morepath sees this argument and sends in either
-the object instance or the request.
+The predicate function receives the app instance, the model object, and
+the request, in that order. It can use whichever of these values it
+needs.
 
 We use ``reg.KeyIndex`` as the index for this predicate. You can also
 have predicate functions that return a Python class. In that case you
