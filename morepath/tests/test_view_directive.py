@@ -85,6 +85,41 @@ def test_view_custom_predicate_conflict_involving_default_extends() -> None:
         App.commit()
 
 
+def test_view_custom_predicate_receives_app_obj_and_request() -> None:
+    class App(morepath.App):
+        pass
+
+    @App.predicate(
+        morepath.App.get_view,
+        name="something",
+        default=None,
+        index=KeyIndex,
+        after=request_method_predicate,
+    )
+    def something_predicate(
+        self: App, obj: object, request: morepath.Request
+    ) -> str | None:
+        return request.headers.get("Something")
+
+    @App.path(path="")
+    class Model:
+        def __init__(self) -> None:
+            pass
+
+    @App.view(model=Model)
+    def default(self: Model, request: morepath.Request) -> str:
+        return "Default"
+
+    @App.view(model=Model, something="special")
+    def special(self: Model, request: morepath.Request) -> str:
+        return "Special"
+
+    c = Client(App())
+
+    assert c.get("/").text == "Default"
+    assert c.get("/", headers={"Something": "special"}).text == "Special"
+
+
 def test_view_custom_predicate_without_fallback() -> None:
     class Core(morepath.App):
         pass
