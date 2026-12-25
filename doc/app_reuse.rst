@@ -80,6 +80,45 @@ features next.
 Application Extension
 ---------------------
 
+Morepath also supports multiple inheritance between app classes. This is
+useful when an app needs to combine reusable behavior from several apps,
+such as template rendering and database integration. Directives registered
+on either base app are inherited by the combined app.
+
+For example, an application can combine two app classes like this:
+
+.. testcode:: app-inheritance
+
+   import morepath
+
+   class TemplateApp(morepath.App):
+       pass
+
+   @TemplateApp.setting(section="features", name="templates")
+   def templates_enabled():
+       return True
+
+   class DatabaseApp(morepath.App):
+       pass
+
+   @DatabaseApp.setting(section="features", name="database")
+   def database_enabled():
+       return True
+
+   class App(TemplateApp, DatabaseApp):
+       pass
+
+   morepath.commit(App)
+   app = App()
+   print(app.settings.features.templates, app.settings.features.database)
+
+.. testoutput:: app-inheritance
+
+   True True
+
+The combined app can therefore use settings defined by both base apps.
+Morepath combines the registered directives during app configuration.
+
 Let's look at our first application ``App`` again. It exposes a single
 view for users (the default view). What now if we want to add a new
 functionality to this application so that we can edit users as well?
