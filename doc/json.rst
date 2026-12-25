@@ -18,7 +18,7 @@ as Marshmallow_. We've provided Marshmallow integration for Morepath in
 
 .. _Marshmallow: https://marshmallow.readthedocs.io/
 
-.. _`more.marshmallow`: https://pypi.python.org/pypi/more.marshmallow
+.. _`more.marshmallow`: https://github.com/morepath/more.marshmallow
 
 dump_json
 ---------
