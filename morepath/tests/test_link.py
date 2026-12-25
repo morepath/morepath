@@ -67,6 +67,17 @@ def test_path_with_default_variables(info: Info) -> None:
     assert path_info.parameters == {}
 
 
+def test_missing_default_path_variable(info: Info) -> None:
+    app, r = info
+
+    class Foo:
+        pass
+
+    r.register_inverse_path(model=Foo, path="/foos/{name}", factory_args={"name"})
+    with pytest.raises(AttributeError, match="provide a variables function"):
+        app._get_path(Foo())
+
+
 def test_path_with_parameters(info: Info) -> None:
     app, r = info
 
