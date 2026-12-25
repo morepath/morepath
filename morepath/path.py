@@ -223,7 +223,14 @@ class PathRegistry(TrajectRegistry):
         self.app_class._class_path.register(get_path, model=model)
 
         def default_path_variables(app: App, obj: Any) -> dict[str, Any]:
-            return {name: getattr(obj, name) for name in factory_args}
+            try:
+                return {name: getattr(obj, name) for name in factory_args}
+            except AttributeError as exc:
+                exc.add_note(
+                    f"To generate a link for {path!r}, provide a variables function "
+                    "to the path directive if model attributes differ from factory arguments."
+                )
+                raise
 
         self.app_class._default_path_variables.register(
             default_path_variables, obj=model
